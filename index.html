@@ -2,1194 +2,333 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Anthony LaSalle — Cybersecurity portfolio. GRC Engineering, Security Architecture, Cloud Security. Active-duty Marine transitioning 2027.">
-<title>Anthony LaSalle | GRC & Security Engineering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony LaSalle | Cybersecurity and GRC</title>
+<meta name="description" content="Anthony LaSalle, U.S. Marine Corps Sergeant moving into cybersecurity governance, risk, and compliance. Security+, CySA+, active Secret clearance.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23172033'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>AL</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80..100,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:        #0a0c10;
-    --bg2:       #0f1218;
-    --bg3:       #141820;
-    --border:    #1e2530;
-    --accent:    #00d4a0;
-    --accent2:   #0099ff;
-    --accent3:   #7c5cfc;
-    --text:      #e2e8f0;
-    --muted:     #64748b;
-    --dim:       #334155;
-    --red:       #ff4757;
-    --gold:      #f59e0b;
-    --mono:      'JetBrains Mono', monospace;
-    --sans:      'Syne', sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* Subtle grid overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,212,160,0.015) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,212,160,0.015) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* ── NAV ─────────────────────────────────────────────── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 48px;
-    height: 64px;
-    background: rgba(10,12,16,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-
-  .nav-logo span { color: var(--muted); }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--accent); }
-
-  .nav-badge {
-    font-size: 11px;
-    padding: 3px 10px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    border-radius: 2px;
-    letter-spacing: 0.06em;
-    animation: pulse-border 3s ease-in-out infinite;
-  }
-
-  @keyframes pulse-border {
-    0%, 100% { border-color: var(--accent); box-shadow: 0 0 0 rgba(0,212,160,0); }
-    50% { border-color: var(--accent); box-shadow: 0 0 12px rgba(0,212,160,0.25); }
-  }
-
-  /* ── HERO ─────────────────────────────────────────────── */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 48px 80px;
-    overflow: hidden;
-  }
-
-  .hero-glow {
-    position: absolute;
-    top: -200px; left: -200px;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(0,212,160,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-glow2 {
-    position: absolute;
-    bottom: -100px; right: -100px;
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(0,153,255,0.05) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-  }
-
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.12em;
-    margin-bottom: 24px;
-  }
-
-  .hero-tag::before {
-    content: '';
-    display: block;
-    width: 24px; height: 1px;
-    background: var(--accent);
-  }
-
-  .hero-name {
-    font-family: var(--sans);
-    font-size: clamp(48px, 8vw, 88px);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin-bottom: 16px;
-  }
-
-  .hero-name .accent { color: var(--accent); }
-
-  .hero-tagline {
-    font-family: var(--sans);
-    font-size: clamp(16px, 2.5vw, 22px);
-    font-weight: 400;
-    color: var(--muted);
-    max-width: 620px;
-    margin-bottom: 40px;
-    line-height: 1.5;
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 40px;
-    margin-bottom: 48px;
-    flex-wrap: wrap;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .stat-val {
-    font-family: var(--sans);
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    border-radius: 2px;
-    text-decoration: none;
-    transition: all 0.2s;
-    cursor: pointer;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border: 1px solid var(--accent);
-    font-weight: 700;
-  }
-
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--accent);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Terminal block in hero */
-  .hero-terminal {
-    position: absolute;
-    right: 48px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 420px;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-    opacity: 0.85;
-  }
-
-  .term-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 14px;
-    background: var(--bg3);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .term-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-  }
-
-  .term-title {
-    font-size: 11px;
-    color: var(--muted);
-    margin-left: 8px;
-    letter-spacing: 0.05em;
-  }
-
-  .term-body {
-    padding: 20px;
-    font-size: 12px;
-    line-height: 1.8;
-  }
-
-  .term-prompt { color: var(--accent); }
-  .term-cmd { color: var(--text); }
-  .term-out { color: var(--muted); }
-  .term-highlight { color: var(--accent2); }
-  .term-success { color: var(--accent); }
-  .term-warn { color: var(--gold); }
-  .term-cursor {
-    display: inline-block;
-    width: 8px; height: 14px;
-    background: var(--accent);
-    animation: blink 1.2s step-end infinite;
-    vertical-align: middle;
-  }
-
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-  /* ── SECTIONS ─────────────────────────────────────────── */
-  section {
-    position: relative;
-    z-index: 1;
-    padding: 100px 48px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-    max-width: 80px;
-  }
-
-  .section-title {
-    font-family: var(--sans);
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 48px;
-  }
-
-  /* ── ABOUT ─────────────────────────────────────────────── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: start;
-  }
-
-  .about-text p {
-    color: var(--muted);
-    margin-bottom: 16px;
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .about-text p strong { color: var(--text); }
-
-  .about-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .info-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    padding: 16px 20px;
-    border-radius: 2px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .info-card-label {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .info-card-val {
-    font-size: 13px;
-    color: var(--text);
-    font-weight: 500;
-    text-align: right;
-  }
-
-  .info-card-val.accent { color: var(--accent); }
-
-  /* ── PROJECTS ─────────────────────────────────────────── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 20px;
-  }
-
-  .project-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 28px;
-    transition: border-color 0.2s, transform 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .project-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .project-card:hover::before { opacity: 1; }
-
-  .project-card.featured {
-    border-color: var(--accent);
-    background: linear-gradient(135deg, var(--bg2), rgba(0,212,160,0.03));
-  }
-
-  .project-card.featured::before { opacity: 1; }
-
-  .project-num {
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    margin-bottom: 8px;
-  }
-
-  .project-status {
-    display: inline-block;
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 2px;
-    letter-spacing: 0.06em;
-    margin-bottom: 12px;
-  }
-
-  .status-complete {
-    background: rgba(0,212,160,0.12);
-    color: var(--accent);
-    border: 1px solid rgba(0,212,160,0.3);
-  }
-
-  .status-active {
-    background: rgba(0,153,255,0.12);
-    color: var(--accent2);
-    border: 1px solid rgba(0,153,255,0.3);
-  }
-
-  .status-planned {
-    background: rgba(100,116,139,0.12);
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .project-title {
-    font-family: var(--sans);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-
-  .project-desc {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 16px;
-  }
-
-  .project-artifacts {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 16px;
-  }
-
-  .artifact {
-    font-size: 11px;
-    color: var(--dim);
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .artifact::before {
-    content: '→';
-    color: var(--accent);
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .artifact span { color: var(--muted); }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-
-  .tag {
-    font-size: 10px;
-    padding: 2px 8px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 2px;
-    letter-spacing: 0.04em;
-  }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--accent);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    transition: gap 0.2s;
-  }
-
-  .project-link:hover { gap: 10px; }
-
-  /* ── SKILLS ────────────────────────────────────────────── */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-
-  .skill-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 24px;
-  }
-
-  .skill-icon {
-    font-size: 20px;
-    margin-bottom: 12px;
-  }
-
-  .skill-cat {
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 12px;
-  }
-
-  .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  /* ── CERTIFICATIONS ────────────────────────────────────── */
-  .certs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-
-  .cert-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: border-color 0.2s;
-  }
-
-  .cert-card:hover { border-color: var(--accent); }
-
-  .cert-status-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .dot-active {
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-
-  .dot-planned {
-    background: var(--border);
-    border: 1px solid var(--muted);
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { box-shadow: 0 0 4px var(--accent); }
-    50% { box-shadow: 0 0 12px var(--accent); }
-  }
-
-  .cert-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .cert-status-label {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .cert-name {
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.2;
-  }
-
-  .cert-issuer {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .cert-note {
-    font-size: 11px;
-    color: var(--dim);
-    font-style: italic;
-  }
-
-  /* ── EDUCATION ─────────────────────────────────────────── */
-  .edu-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .edu-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 28px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px 24px;
-    align-items: start;
-  }
-
-  .edu-degree {
-    font-family: var(--sans);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .edu-date {
-    font-size: 12px;
-    color: var(--accent);
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .edu-school {
-    font-size: 13px;
-    color: var(--muted);
-    grid-column: 1;
-  }
-
-  .edu-gpa {
-    font-size: 12px;
-    color: var(--accent);
-    font-weight: 500;
-    text-align: right;
-  }
-
-  .edu-desc {
-    font-size: 12px;
-    color: var(--dim);
-    grid-column: 1 / -1;
-    margin-top: 4px;
-    line-height: 1.7;
-  }
-
-  /* ── CONTACT ────────────────────────────────────────────── */
-  .contact-section {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 80px 48px;
-    text-align: center;
-  }
-
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-top: 32px;
-    flex-wrap: wrap;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 12px;
-    border-radius: 2px;
-    transition: all 0.2s;
-    letter-spacing: 0.04em;
-  }
-
-  .contact-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* ── FOOTER ─────────────────────────────────────────────── */
-  footer {
-    padding: 24px 48px;
-    text-align: center;
-    font-size: 11px;
-    color: var(--dim);
-    border-top: 1px solid var(--border);
-  }
-
-  /* ── DIVIDER ─────────────────────────────────────────────── */
-  .section-divider {
-    height: 1px;
-    background: var(--border);
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  /* ── RESPONSIVE ─────────────────────────────────────────── */
-  @media (max-width: 900px) {
-    nav { padding: 0 24px; }
-    nav .nav-links { display: none; }
-    .hero { padding: 100px 24px 60px; }
-    .hero-terminal { display: none; }
-    section { padding: 60px 24px; }
-    .about-grid { grid-template-columns: 1fr; }
-    .contact-section { padding: 60px 24px; }
-    footer { padding: 20px 24px; }
-  }
+    --paper: #F4F6F8;
+    --surface: #FFFFFF;
+    --ink: #172033;
+    --muted: #556275;
+    --rule: #D9DFE6;
+    --accent: #1F5F8B;
+    --band: #172033;
+    --head: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.65; }
+  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  .measure { max-width: 66ch; }
+  h1, h2, h3 { font-family: var(--head); color: var(--ink); margin: 0; }
+  h2 { font-size: 1.7rem; font-weight: 750; font-stretch: 90%; letter-spacing: -0.01em; margin-bottom: 1.2rem; }
+  h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+  p { margin: 0 0 1rem; }
+
+  /* Header and hero share a dark band */
+  .band { background: var(--band); color: #E8ECF1; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; font-family: var(--head); font-size: 0.95rem; }
+  .bar .mark { font-weight: 700; color: #fff; text-decoration: none; }
+  .bar nav { display: flex; gap: 24px; flex-wrap: wrap; }
+  .bar nav a { color: #C9D2DC; text-decoration: none; }
+  .bar nav a:hover { color: #fff; text-decoration: underline; }
+  .bar a:focus-visible, .hero a:focus-visible { outline-color: #9CC7E6; }
+
+  .hero { padding: 56px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .hero h1 { color: #fff; font-size: clamp(2.6rem, 5.6vw, 4.2rem); font-weight: 800; font-stretch: 84%; line-height: 1; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .role-line { font-family: var(--head); font-size: 1.2rem; font-weight: 500; color: #9CC7E6; margin-bottom: 22px; }
+  .hero .lede { font-size: 1.15rem; color: #D5DCE4; margin-bottom: 28px; max-width: 54ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--head); }
+  .btn { display: inline-block; padding: 11px 20px; font-weight: 650; font-size: 0.98rem; text-decoration: none; border-radius: 4px; border: 1.5px solid #fff; }
+  .btn-solid { background: #fff; color: var(--ink); }
+  .btn-solid:hover { background: #DCE8F2; border-color: #DCE8F2; }
+  .btn-line { color: #fff; }
+  .btn-line:hover { background: rgba(255,255,255,0.08); }
+
+  .facts { list-style: none; margin: 0; padding: 0; font-family: var(--head); font-size: 0.97rem; border-top: 1px solid rgba(255,255,255,0.18); }
+  .facts li { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.18); display: flex; justify-content: space-between; gap: 16px; }
+  .facts li span:first-child { color: #9AA8B8; }
+  .facts li span:last-child { color: #fff; text-align: right; font-weight: 550; }
+
+  section { padding: 68px 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 4px; padding: 22px 24px; }
+  .card h3 { margin-bottom: 10px; }
+  .card p { font-size: 1rem; margin-bottom: 0.8rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Projects are a real sequence, so the numbers mean something */
+  .arc { list-style: none; margin: 0; padding: 0; counter-reset: proj; }
+  .arc > li { counter-increment: proj; display: grid; grid-template-columns: 60px minmax(0, 1fr) 140px; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .arc > li:first-child { border-top: 2px solid var(--ink); }
+  .arc > li::before { content: counter(proj); font-family: var(--head); font-weight: 800; font-stretch: 80%; font-size: 2.3rem; line-height: 1; color: var(--ink); }
+  .arc > li.planned::before { color: #A9B2BE; }
+  .arc h3 { margin-bottom: 8px; }
+  .arc p { margin-bottom: 10px; }
+  .arc .gives { font-size: 0.97rem; color: var(--muted); margin: 0; }
+  .arc .gives b { color: var(--ink); font-family: var(--head); font-weight: 650; font-size: 0.92rem; }
+  .status { font-family: var(--head); font-size: 0.9rem; font-weight: 650; text-align: right; }
+  .status .when { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+  .status.done { color: #1E6B43; } .status.now { color: var(--accent); } .status.next { color: var(--muted); }
+  .scripts { margin-top: 30px; }
+  .scripts h3 { margin-bottom: 8px; }
+
+  .creds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .creds > div { padding: 22px 24px 6px 0; }
+  .creds > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .creds h3 { font-size: 0.98rem; margin-bottom: 12px; color: var(--muted); font-weight: 650; }
+  .creds ul { list-style: none; margin: 0; padding: 0; }
+  .creds li { margin-bottom: 14px; }
+  .creds li b { font-family: var(--head); font-weight: 700; display: block; line-height: 1.3; }
+  .creds li span { font-size: 0.93rem; color: var(--muted); }
+
+  .role { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .role:first-of-type { border-top: 2px solid var(--ink); }
+  .role-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; font-family: var(--head); }
+  .role-head .title { font-weight: 700; font-size: 1.1rem; }
+  .role-head .title small { display: block; font-weight: 400; color: var(--muted); font-size: 0.92rem; }
+  .role-head .dates { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+  .role ul { margin: 0; padding-left: 1.1rem; }
+  .role li { margin-bottom: 6px; }
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+  .two-up h3 { margin-bottom: 8px; }
+  .two-up p { margin-bottom: 0.5rem; }
+
+  .contact-list { list-style: none; margin: 0; padding: 0; font-family: var(--head); font-size: 1.05rem; }
+  .contact-list li { padding: 12px 0; border-top: 1px solid var(--rule); display: flex; gap: 18px; flex-wrap: wrap; }
+  .contact-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .contact-list span { color: var(--muted); min-width: 90px; }
+
+  footer { padding: 26px 0 40px; font-family: var(--head); font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--rule); }
+
+  @media (max-width: 880px) {
+    .hero { padding: 36px 0 56px; }
+    .hero-grid, .intro-grid, .two-up { grid-template-columns: 1fr; gap: 36px; }
+    .arc > li { grid-template-columns: 42px minmax(0, 1fr); }
+    .arc > li::before { font-size: 1.8rem; }
+    .status { grid-column: 2; text-align: left; }
+    .creds { grid-template-columns: 1fr; }
+    .creds > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 18px; }
+    .bar .wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .bar nav { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo"><span>~/</span>lasalle.sec</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certs">Certs</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-badge">SkillBridge Apr 2027</div>
-</nav>
+<div class="band">
+  <header class="bar">
+    <div class="wrap">
+      <a class="mark" href="#top">Anthony LaSalle</a>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="Anthony_LaSalle_Resume.pdf">Resume</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Active Duty Marine · E-4 · S-6 Maintenance Chief</div>
-    <h1 class="hero-name">Anthony<br><span class="accent">LaSalle</span></h1>
-    <p class="hero-tagline">GRC Engineer & Security Architect. Building the bridge between policy and production — governance that operates, architecture that governs.</p>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-val">4.0</div>
-        <div class="stat-label">GPA · AMU</div>
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Anthony LaSalle</h1>
+        <p class="role-line">Cybersecurity, governance, risk, and compliance</p>
+        <p class="lede">U.S. Marine Corps Sergeant leading IT operations and compliance for a 25-person team, and building a security lab where every policy is backed by a control I have tested.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="Anthony_LaSalle_Resume.pdf">Download resume</a>
+          <a class="btn btn-line" href="https://github.com/Alasall0">GitHub</a>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-val">6</div>
-        <div class="stat-label">Homelab Projects</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">Secret</div>
-        <div class="stat-label">Clearance Eligible</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">7+</div>
-        <div class="stat-label">Target Certs</div>
-      </div>
-    </div>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects →</a>
-      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
-      <a href="Anthony_LaSalle_Resume.pdf" class="btn btn-ghost" target="_blank">Resume ↗</a>
-    </div>
-  </div>
-
-  <div class="hero-terminal">
-    <div class="term-bar">
-      <div class="term-dot" style="background:#ff5f57"></div>
-      <div class="term-dot" style="background:#ffbd2e"></div>
-      <div class="term-dot" style="background:#28ca41"></div>
-      <span class="term-title">terminal — lasalle@sec</span>
-    </div>
-    <div class="term-body">
-      <div><span class="term-prompt">$</span> <span class="term-cmd">whoami</span></div>
-      <div class="term-out">anthony lasalle // grc engineer candidate</div>
-      <br>
-      <div><span class="term-prompt">$</span> <span class="term-cmd">cat certs.txt</span></div>
-      <div class="term-success">● SEC+       [IN PROGRESS]</div>
-      <div class="term-out">○ CySA+      [Q3 2026]</div>
-      <div class="term-out">○ ISC² Assoc [Q4 2026]</div>
-      <div class="term-out">○ AWS SAA    [Q1 2027]</div>
-      <div class="term-out">○ Splunk     [Q1 2027]</div>
-      <div class="term-out">○ CCSK       [Q1 2027]</div>
-      <div class="term-out">○ CCZT       [SkillBridge]</div>
-      <br>
-      <div><span class="term-prompt">$</span> <span class="term-cmd">cat target.txt</span></div>
-      <div class="term-highlight">→ SkillBridge: Booz Allen / Leidos / CrowdStrike</div>
-      <div class="term-highlight">→ Role: GRC Engineer</div>
-      <div class="term-highlight">→ Start: April 2027</div>
-      <br>
-      <div><span class="term-prompt">$</span> <span class="term-cmd">_</span><span class="term-cursor"></span></div>
+      <ul class="facts" aria-label="Summary">
+        <li><span>Clearance</span><span>Active Secret</span></li>
+        <li><span>Certifications</span><span>Security+, CySA+, CSAP</span></li>
+        <li><span>In progress</span><span>CISSP, November 2026</span></li>
+        <li><span>Education</span><span>B.S. Cybersecurity, 4.0 GPA</span></li>
+        <li><span>SkillBridge</span><span>Available spring 2027</span></li>
+      </ul>
     </div>
   </div>
 </div>
 
-<div class="section-divider"></div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label">01 — Profile</div>
-  <h2 class="section-title">Marine discipline.<br>Engineering mindset.</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I am an active-duty <strong>United States Marine, Corporal (E-4)</strong>, currently serving as S-6 Maintenance Chief at MASS-1 in Havelock, NC. My military career has built a foundation in operational security, communications systems maintenance, and the structured, accountability-driven thinking that translates directly into cybersecurity governance and engineering work.</p>
-      <p>My professional focus sits at the intersection of <strong>GRC (Governance, Risk, and Compliance)</strong> and hands-on security engineering. I do not just write policies — I implement and enforce them through cloud architecture, SIEM deployment, and security automation. This hybrid approach is how I believe modern security teams should operate.</p>
-      <p>I am completing a <strong>B.S. in Cybersecurity</strong> at American Military University while on active duty, building a 6-project homelab portfolio, stacking a targeted certification sequence, and targeting a <strong>SkillBridge transition in April 2027</strong> with Booz Allen Hamilton, Leidos, or CrowdStrike.</p>
-    </div>
-    <div class="about-cards">
-      <div class="info-card">
-        <div class="info-card-label">Current Role</div>
-        <div class="info-card-val">S-6 Maintenance Chief, USMC</div>
+<main>
+  <section id="about">
+    <div class="wrap intro-grid">
+      <div class="measure">
+        <h2>About</h2>
+        <p>Much of my Marine Corps work is compliance work under a different name. I own accountability records for nearly 1,000 hardware assets, write and enforce the procedures that govern them, prepare my unit for formal inspections, and brief leadership on risk every week. That work produced a zero-deficiency result on a formal external compliance inspection.</p>
+        <p>Alongside it I am building hands-on security skills in a home lab: a segmented network, a SIEM with detection rules validated against simulated attacks, and a vulnerability management program with a working risk register. Every project produces both a technical artifact and the governance documentation that goes with it.</p>
+        <p>I am finishing a B.S. in Cybersecurity at American Military University.</p>
       </div>
-      <div class="info-card">
-        <div class="info-card-label">Clearance</div>
-        <div class="info-card-val accent">Secret Eligible</div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-label">Education</div>
-        <div class="info-card-val">B.S. Cybersecurity (AMU) · 4.0 GPA</div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-label">Focus</div>
-        <div class="info-card-val">GRC Engineering · Security Architecture</div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-label">SkillBridge Target</div>
-        <div class="info-card-val accent">April 2027</div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-label">Location</div>
-        <div class="info-card-val">Relocating to Charlotte, NC — 2027</div>
+      <div class="card">
+        <h3>What I am looking for</h3>
+        <p>A DoD SkillBridge placement in cybersecurity beginning in spring 2027, ideally in GRC, compliance, or security engineering.</p>
+        <p>Open to remote and virtual programs.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="section-divider"></div>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">02 — Work</div>
-  <h2 class="section-title">Applied security,<br>documented.</h2>
-  <div class="projects-grid">
-
-    <!-- Project 1 -->
-    <div class="project-card featured">
-      <div class="project-num">01 — Featured</div>
-      <div class="project-status status-complete">COMPLETE</div>
-      <div class="project-title">pfSense Log Parser</div>
-      <p class="project-desc">Production Python script parsing pfSense firewall logs for blocked vs. passed connections, top attacking IPs, and most-targeted ports. Business use case documented: enables security teams to identify unauthorized access patterns and prioritize firewall rule tuning without manual log review.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>Python automation script with full CLI interface</span></div>
-        <div class="artifact"><span>README with business risk context and sample output</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Python</span><span class="tag">pfSense</span><span class="tag">Log Analysis</span><span class="tag">Security Automation</span>
-      </div>
-      <a href="https://github.com/Alasall0/pfsense-log-parser" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="project-card">
-      <div class="project-num">02 — Homelab Arc · Project 1</div>
-      <div class="project-status status-active">IN PROGRESS</div>
-      <div class="project-title">Network Security Baseline & Asset Inventory</div>
-      <p class="project-desc">Proxmox hypervisor on HP EliteDesk 800 G2. pfSense firewall with VLAN segmentation across management, lab, and monitoring zones. Python Nmap-based asset scanner generating structured CSV inventory.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>Network architecture diagram + VLAN config</span></div>
-        <div class="artifact"><span>GRC: Asset register with risk tiers + data classification policy</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Proxmox</span><span class="tag">pfSense</span><span class="tag">Nmap</span><span class="tag">Python</span><span class="tag">GRC</span>
-      </div>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="project-card">
-      <div class="project-num">03 — Homelab Arc · Project 2</div>
-      <div class="project-status status-planned">PLANNED · Q3 2026</div>
-      <div class="project-title">SIEM Deployment & Detection Engineering</div>
-      <p class="project-desc">Splunk deployed on dedicated Ubuntu VM ingesting pfSense and auth logs. Five detection rules built with documented rationale. Coverage matrix mapped against MITRE ATT&CK framework identifying detected vs. gap techniques.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>Splunk detection rules + alert logic</span></div>
-        <div class="artifact"><span>GRC: MITRE ATT&CK coverage matrix + gap analysis</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Splunk</span><span class="tag">MITRE ATT&CK</span><span class="tag">Detection Engineering</span><span class="tag">SIEM</span>
-      </div>
-    </div>
-
-    <!-- Project 4 -->
-    <div class="project-card">
-      <div class="project-num">04 — Homelab Arc · Project 3</div>
-      <div class="project-status status-planned">PLANNED · Q3 2026</div>
-      <div class="project-title">Vulnerability Management Program</div>
-      <p class="project-desc">OpenVAS scanning against DVWA and Juice Shop targets. Python script parsing XML scan output into formatted risk register CSV with CVSS scores, affected assets, and remediation tracking. Full vulnerability report with risk acceptance rationale.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>OpenVAS scan results + Python risk register parser</span></div>
-        <div class="artifact"><span>GRC: Formal risk register with CVSS scoring and remediation status</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">OpenVAS</span><span class="tag">Python</span><span class="tag">CVSS</span><span class="tag">Risk Register</span><span class="tag">GRC</span>
+  <section id="projects">
+    <div class="wrap">
+      <h2>Home lab projects</h2>
+      <p class="measure">Six projects that build a small security program from the ground up, each one relying on the work before it.</p>
+      <ol class="arc">
+        <li>
+          <div>
+            <h3>Network security baseline and asset inventory</h3>
+            <p>Proxmox host with an OPNsense firewall enforcing default-deny between management, lab, and monitoring networks, with rules tested from each segment. A Python tool wraps Nmap to build a structured asset inventory.</p>
+            <p class="gives"><b>Documentation:</b> asset register with risk tiers, data classification policy, network architecture diagram.</p>
+          </div>
+          <div class="status done">Complete</div>
+        </li>
+        <li>
+          <div>
+            <h3>SIEM deployment and detection engineering</h3>
+            <p>Splunk ingesting firewall and Windows security events. Detection rules tuned with written rationale, then validated with Atomic Red Team so each one is proven to fire.</p>
+            <p class="gives"><b>Documentation:</b> MITRE ATT&amp;CK coverage matrix including known gaps, control catalog, risk register entries.</p>
+          </div>
+          <div class="status done">Complete</div>
+        </li>
+        <li>
+          <div>
+            <h3>Vulnerability management program</h3>
+            <p>Credentialed and unauthenticated Nessus scanning against segmented targets. The baseline scan returned nine critical findings, all confined to a deliberately vulnerable host on its own network, which confirmed the segmentation was working.</p>
+            <p class="gives"><b>Documentation:</b> risk register with CVSS scoring, remediation tracking, and documented rationale for accepted risks and exceptions.</p>
+          </div>
+          <div class="status done">Complete</div>
+        </li>
+        <li>
+          <div>
+            <h3>NIST CSF 2.0 gap assessment</h3>
+            <p>A formal assessment of the lab against all six CSF functions, using evidence from the first three projects and scoring the gaps honestly, including the ones not yet closed.</p>
+            <p class="gives"><b>Documentation:</b> current and target profiles, gap findings, remediation roadmap.</p>
+          </div>
+          <div class="status now">In progress<span class="when">Sep to Oct 2026</span></div>
+        </li>
+        <li class="planned">
+          <div>
+            <h3>Cloud security posture assessment</h3>
+            <p>AWS IAM review against least privilege, storage misconfiguration detection and remediation, and CloudTrail logs routed into Splunk.</p>
+            <p class="gives"><b>Documentation:</b> cloud risk register and benchmark comparison.</p>
+          </div>
+          <div class="status next">Planned<span class="when">Nov 2026</span></div>
+        </li>
+        <li class="planned">
+          <div>
+            <h3>Incident response simulation and playbook</h3>
+            <p>A full attack chain run against a lab target, detected in Splunk, and carried through containment, eradication, and lessons learned.</p>
+            <p class="gives"><b>Documentation:</b> incident response playbook and tabletop exercise guide.</p>
+          </div>
+          <div class="status next">Planned<span class="when">Dec 2026 to Jan 2027</span></div>
+        </li>
+      </ol>
+      <div class="scripts measure">
+        <h3>Automation</h3>
+        <p>Python written to solve problems the projects created. A <a href="https://github.com/Alasall0/pfsense-log-parser">firewall log parser</a> that surfaces blocked traffic, top source addresses, and most-targeted ports, and an Nmap-based asset scanner that feeds the asset register, are both complete. A scan export parser and a cloud permissions auditor are next.</p>
       </div>
     </div>
+  </section>
 
-    <!-- Project 5 -->
-    <div class="project-card">
-      <div class="project-num">05 — Homelab Arc · Project 4 · Featured GRC</div>
-      <div class="project-status status-planned">PLANNED · Q3–Q4 2026</div>
-      <div class="project-title">NIST CSF 2.0 Compliance Gap Assessment</div>
-      <p class="project-desc">Formal compliance gap assessment of the homelab environment mapped across all 6 NIST CSF 2.0 functions: Govern, Identify, Protect, Detect, Respond, Recover. Professional-grade deliverable with remediation roadmap formatted for executive stakeholders.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>Controls mapping across all 6 CSF functions</span></div>
-        <div class="artifact"><span>GRC: Gap assessment report + phased remediation roadmap</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">NIST CSF 2.0</span><span class="tag">Compliance</span><span class="tag">Gap Analysis</span><span class="tag">GRC</span><span class="tag">Risk Management</span>
-      </div>
-    </div>
-
-    <!-- Project 6 -->
-    <div class="project-card">
-      <div class="project-num">06 — Homelab Arc · Project 5</div>
-      <div class="project-status status-planned">PLANNED · Q4 2026</div>
-      <div class="project-title">Cloud Security Posture Assessment</div>
-      <p class="project-desc">AWS environment security assessment covering IAM policy audit for least-privilege violations, S3 misconfiguration detection and remediation, and CloudTrail log ingestion into Splunk with cloud-specific detection rules. Python IAM auditor script included.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>AWS IAM auditor script + CloudTrail Splunk integration</span></div>
-        <div class="artifact"><span>GRC: Cloud risk register + CIS benchmark comparison + policy recommendations</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">AWS</span><span class="tag">IAM</span><span class="tag">CloudTrail</span><span class="tag">Python</span><span class="tag">FedRAMP</span><span class="tag">NIST 800-53</span>
-      </div>
-    </div>
-
-    <!-- Project 7 -->
-    <div class="project-card">
-      <div class="project-num">07 — Homelab Arc · Project 6</div>
-      <div class="project-status status-planned">PLANNED · Q4 2026</div>
-      <div class="project-title">Incident Response Simulation & Playbook</div>
-      <p class="project-desc">End-to-end IR simulation: Kali Linux attack chain executed against DVWA, captured and detected in Splunk. Full post-incident report covering detection, containment, eradication, and lessons learned. Tabletop exercise document included.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>Splunk detection workflow + attack chain documentation</span></div>
-        <div class="artifact"><span>GRC: IR playbook template + tabletop exercise guide</span></div>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Incident Response</span><span class="tag">Splunk</span><span class="tag">Kali Linux</span><span class="tag">IR Playbook</span><span class="tag">DVWA</span>
+  <section id="credentials">
+    <div class="wrap">
+      <h2>Credentials</h2>
+      <div class="creds">
+        <div>
+          <h3>Earned</h3>
+          <ul>
+            <li><b>CompTIA Security+</b><span>June 2026</span></li>
+            <li><b>CompTIA CySA+</b><span>September 2026</span></li>
+            <li><b>CompTIA Security Analytics Professional</b><span>Stackable certification, September 2026</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>In progress</h3>
+          <ul>
+            <li><b>CISSP</b><span>Exam planned for November 2026. Associate of ISC2 until the experience requirement is met.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Next</h3>
+          <ul>
+            <li><b>Splunk Core Certified User</b></li>
+            <li><b>CCSK</b><span>Cloud security</span></li>
+            <li><b>CCZT</b><span>Zero trust</span></li>
+          </ul>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Project 8 - Python Suite -->
-    <div class="project-card">
-      <div class="project-num">08 — Automation Suite</div>
-      <div class="project-status status-active">IN PROGRESS</div>
-      <div class="project-title">Python Security Automation Suite</div>
-      <p class="project-desc">Five scripts solving real GRC and security engineering problems: firewall log parsing, asset inventory scanning, vulnerability report parsing, AWS IAM policy auditing, and IOC batch checking via AbuseIPDB API. All documented with business use case READMEs.</p>
-      <div class="project-artifacts">
-        <div class="artifact"><span>Script 1 complete: pfSense log parser</span></div>
-        <div class="artifact"><span>Scripts 2–5: May–November 2026</span></div>
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="role">
+        <div class="role-head">
+          <div class="title">IT Operations and Compliance Manager<small>S-6 Maintenance Chief, United States Marine Corps, Havelock, NC</small></div>
+          <div class="dates">Mar 2025 to present</div>
+        </div>
+        <ul class="measure">
+          <li>Lead a 25-person team responsible for the maintenance, availability, and accountability of communications and IT infrastructure, sustaining 85 percent or better operational readiness.</li>
+          <li>Own asset accountability and lifecycle records for nearly 1,000 hardware items across a multimillion-dollar equipment portfolio.</li>
+          <li>Prepare the unit for formal recurring compliance inspections, building the documentation, controls, and audit-ready records behind a zero-deficiency external inspection result.</li>
+          <li>Deliver weekly risk and readiness reporting to senior leadership, turning technical constraints into prioritized action plans.</li>
+        </ul>
       </div>
-      <div class="project-tags">
-        <span class="tag">Python</span><span class="tag">Nmap</span><span class="tag">OpenVAS</span><span class="tag">AWS API</span><span class="tag">AbuseIPDB</span><span class="tag">Automation</span>
+      <div class="role">
+        <div class="role-head">
+          <div class="title">Telecommunications Technician<small>Central Office Technician, United States Marine Corps, Havelock, NC</small></div>
+          <div class="dates">Oct 2023 to Mar 2025</div>
+        </div>
+        <ul class="measure">
+          <li>Maintained mission-critical voice and communications infrastructure, isolating and resolving service-impacting faults through structured troubleshooting and escalation.</li>
+          <li>Performed installations, repairs, and configuration changes in controlled-access spaces under formal change and verification procedures.</li>
+        </ul>
       </div>
-      <a href="https://github.com/Alasall0" class="project-link" target="_blank">View GitHub →</a>
-    </div>
-
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">03 — Capabilities</div>
-  <h2 class="section-title">Tools of<br>the trade.</h2>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-icon">📜</div>
-      <div class="skill-cat">GRC & Frameworks</div>
-      <div class="skill-list">
-        <span class="tag">NIST RMF</span><span class="tag">NIST CSF 2.0</span><span class="tag">NIST 800-53</span><span class="tag">MITRE ATT&CK</span><span class="tag">FedRAMP</span><span class="tag">CISA Zero Trust</span><span class="tag">CMMC</span><span class="tag">Risk Assessment</span><span class="tag">Policy Development</span><span class="tag">Compliance Mapping</span><span class="tag">Gap Analysis</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">☁</div>
-      <div class="skill-cat">Cloud & Infrastructure</div>
-      <div class="skill-list">
-        <span class="tag">AWS IAM</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">CloudTrail</span><span class="tag">GuardDuty</span><span class="tag">Security Hub</span><span class="tag">Proxmox</span><span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span>
+      <div class="two-up">
+        <div>
+          <h3>Recognition</h3>
+          <p>Meritoriously promoted to Sergeant, selected ahead of peers by a competitive board.</p>
+          <p>Two Navy and Marine Corps Achievement Medals, one for a zero-deficiency external compliance inspection (FSMAO) and one for sustained performance maintaining communications infrastructure.</p>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <p>B.S. in Cybersecurity, American Military University. 4.0 GPA, expected March 2027.</p>
+        </div>
       </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-icon">🛡</div>
-      <div class="skill-cat">Security Operations</div>
-      <div class="skill-list">
-        <span class="tag">Splunk SIEM</span><span class="tag">pfSense</span><span class="tag">OpenVAS</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Kali Linux</span><span class="tag">Detection Engineering</span><span class="tag">Log Analysis</span><span class="tag">Vulnerability Management</span>
-      </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <ul class="contact-list measure">
+        <li><span>Email</span><a href="mailto:anthony.l.lasalle@gmail.com">anthony.l.lasalle@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/anthony-lasalle-1819891b7">linkedin.com/in/anthony-lasalle-1819891b7</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Alasall0">github.com/Alasall0</a></li>
+      </ul>
     </div>
-    <div class="skill-card">
-      <div class="skill-icon">💻</div>
-      <div class="skill-cat">Programming & Scripting</div>
-      <div class="skill-list">
-        <span class="tag">Python</span><span class="tag">Bash</span><span class="tag">SQL</span><span class="tag">PowerShell</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🏆</div>
-      <div class="skill-cat">Military & Leadership</div>
-      <div class="skill-list">
-        <span class="tag">S-6 Maintenance</span><span class="tag">COMSEC Operations</span><span class="tag">GCSS-MC</span><span class="tag">Team Leadership</span><span class="tag">OPSEC</span><span class="tag">Classified Systems</span><span class="tag">SOP Development</span><span class="tag">Inspection Readiness</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🔒</div>
-      <div class="skill-cat">Risk & Compliance</div>
-      <div class="skill-list">
-        <span class="tag">ATO Process</span><span class="tag">Security Auditing</span><span class="tag">Threat Modeling</span><span class="tag">Incident Response</span><span class="tag">STRIDE</span><span class="tag">Control Assessment</span><span class="tag">Executive Reporting</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
-<!-- CERTIFICATIONS -->
-<section id="certs">
-  <div class="section-label">04 — Credentials</div>
-  <h2 class="section-title">Credentials<br>in progress.</h2>
-  <div class="certs-grid">
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-active"></div>
-        <div class="cert-status-label" style="color: var(--accent)">In Progress</div>
-      </div>
-      <div class="cert-name">CompTIA Security+</div>
-      <div class="cert-issuer">CompTIA · SY0-701</div>
-      <div class="cert-note">Target: May 2026</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-planned"></div>
-        <div class="cert-status-label" style="color: var(--muted)">Planned</div>
-      </div>
-      <div class="cert-name">CompTIA CySA+</div>
-      <div class="cert-issuer">CompTIA · CS0-003</div>
-      <div class="cert-note">Target: August 2026</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-planned"></div>
-        <div class="cert-status-label" style="color: var(--muted)">Planned</div>
-      </div>
-      <div class="cert-name">Associate of ISC²</div>
-      <div class="cert-issuer">ISC² · CISSP Exam</div>
-      <div class="cert-note">Target: November 2026</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-planned"></div>
-        <div class="cert-status-label" style="color: var(--muted)">Planned</div>
-      </div>
-      <div class="cert-name">AWS Solutions Architect – Associate</div>
-      <div class="cert-issuer">Amazon Web Services · SAA-C03</div>
-      <div class="cert-note">Target: January 2027</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-planned"></div>
-        <div class="cert-status-label" style="color: var(--muted)">Planned</div>
-      </div>
-      <div class="cert-name">Splunk Core Certified User</div>
-      <div class="cert-issuer">Splunk</div>
-      <div class="cert-note">Target: February 2027</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-planned"></div>
-        <div class="cert-status-label" style="color: var(--muted)">Planned</div>
-      </div>
-      <div class="cert-name">CCSK</div>
-      <div class="cert-issuer">Cloud Security Alliance</div>
-      <div class="cert-note">Target: March 2027 · GI Bill Eligible</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-header">
-        <div class="cert-status-dot dot-planned"></div>
-        <div class="cert-status-label" style="color: var(--muted)">Planned</div>
-      </div>
-      <div class="cert-name">CCZT</div>
-      <div class="cert-issuer">Cloud Security Alliance · Zero Trust</div>
-      <div class="cert-note">Target: SkillBridge Period 2027</div>
-    </div>
-
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="section-label">05 — Education</div>
-  <h2 class="section-title">Always<br>building.</h2>
-  <div class="edu-cards">
-    <div class="edu-card">
-      <div class="edu-degree">B.S. in Cybersecurity</div>
-      <div class="edu-date">Expected March 2027</div>
-      <div class="edu-school">American Military University (AMU) — Ranson, WV</div>
-      <div class="edu-gpa">GPA: 4.0</div>
-      <div class="edu-desc">Completing degree on active duty while simultaneously pursuing certifications and building a 6-project security portfolio. Coursework includes database security, information systems law, network defense, digital forensics, cryptography, cybercrime, cyber warfare, and security policy development.</div>
-    </div>
-    <div class="edu-card">
-      <div class="edu-degree">U.S. Marine Corps Training</div>
-      <div class="edu-date">Active Duty · Enlisted Sept 2022</div>
-      <div class="edu-school">United States Marine Corps</div>
-      <div class="edu-gpa"></div>
-      <div class="edu-desc">S-6 Maintenance Chief pipeline covering communications systems maintenance, COMSEC operations, GCSS-MC logistics systems, operational security, and classified information handling. Led unit preparation for FSMAO inspection resulting in zero-deficiency outcome. Two Navy and Marine Corps Achievement Medals awarded.</div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
-<!-- CONTACT -->
-<div class="contact-section" id="contact">
-  <div class="section-label" style="justify-content: center">06 — Contact</div>
-  <h2 class="section-title" style="text-align:center">Let's build something<br>secure together.</h2>
-  <p style="color: var(--muted); font-size: 13px; max-width: 480px; margin: 0 auto; text-align: center;">Seeking SkillBridge placements and full-time remote roles in GRC engineering and security architecture. Available for SkillBridge starting April 2027.</p>
-  <div class="contact-links">
-    <a href="mailto:anthony.l.lasalle@gmail.com" class="contact-link">✉ Email</a>
-    <a href="https://www.linkedin.com/in/anthony-lasalle-1819891b7" class="contact-link" target="_blank">🔗 LinkedIn</a>
-    <a href="https://github.com/Alasall0" class="contact-link" target="_blank">💻 GitHub</a>
-    <a href="Anthony_LaSalle_Resume.pdf" class="contact-link" target="_blank">📄 Resume</a>
-  </div>
-</div>
+  </section>
+</main>
 
 <footer>
-  © 2026 Anthony LaSalle · Built with discipline · Transitioning April 2027
+  <div class="wrap">Anthony LaSalle. Updated September 2026.</div>
 </footer>
 
 </body>
