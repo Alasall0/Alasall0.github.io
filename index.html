@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthony LaSalle | Cybersecurity and GRC</title>
-<meta name="description" content="Anthony LaSalle, U.S. Marine Corps Sergeant moving into cybersecurity governance, risk, and compliance. Security+, CySA+, active Secret clearance.">
+<meta name="description" content="Anthony LaSalle, U.S. Marine Corps Sergeant moving into cybersecurity governance, risk, and compliance. Security+, CySA+, Associate of ISC2, active Secret clearance.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23172033'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>AL</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,6 +76,8 @@
   .arc > li::before { content: counter(proj); font-family: var(--head); font-weight: 800; font-stretch: 80%; font-size: 2.3rem; line-height: 1; color: var(--ink); }
   .arc > li.planned::before { color: #A9B2BE; }
   .arc h3 { margin-bottom: 8px; }
+  .arc h3 a { color: inherit; text-decoration-color: var(--rule); }
+  .arc h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
   .arc p { margin-bottom: 10px; }
   .arc .gives { font-size: 0.97rem; color: var(--muted); margin: 0; }
   .arc .gives b { color: var(--ink); font-family: var(--head); font-weight: 650; font-size: 0.92rem; }
@@ -151,7 +153,7 @@
       <div>
         <h1>Anthony LaSalle</h1>
         <p class="role-line">Cybersecurity, governance, risk, and compliance</p>
-        <p class="lede">U.S. Marine Corps Sergeant leading IT operations and compliance for a 25-person team, and building a security lab where every policy is backed by a control I have tested.</p>
+        <p class="lede">U.S. Marine Corps Sergeant leading IT operations and compliance for a 25-person team, and running a home security lab where I test controls before I trust them.</p>
         <div class="actions">
           <a class="btn btn-solid" href="Anthony_LaSalle_Resume.pdf">Download resume</a>
           <a class="btn btn-line" href="https://github.com/Alasall0">GitHub</a>
@@ -160,9 +162,9 @@
       <ul class="facts" aria-label="Summary">
         <li><span>Clearance</span><span>Active Secret</span></li>
         <li><span>Certifications</span><span>Security+, CySA+, CSAP</span></li>
-        <li><span>In progress</span><span>CISSP, November 2026</span></li>
+        <li><span>ISC2</span><span>Associate of ISC2</span></li>
         <li><span>Education</span><span>B.S. Cybersecurity, 4.0 GPA</span></li>
-        <li><span>SkillBridge</span><span>Available spring 2027</span></li>
+        <li><span>SkillBridge</span><span>February to May 2027</span></li>
       </ul>
     </div>
   </div>
@@ -174,13 +176,13 @@
       <div class="measure">
         <h2>About</h2>
         <p>Much of my Marine Corps work is compliance work under a different name. I own accountability records for nearly 1,000 hardware assets, write and enforce the procedures that govern them, prepare my unit for formal inspections, and brief leadership on risk every week. That work produced a zero-deficiency result on a formal external compliance inspection.</p>
-        <p>Alongside it I am building hands-on security skills in a home lab: a segmented network, a SIEM with detection rules validated against simulated attacks, and a vulnerability management program with a working risk register. Every project produces both a technical artifact and the governance documentation that goes with it.</p>
-        <p>I am finishing a B.S. in Cybersecurity at American Military University.</p>
+        <p>Alongside it I am building hands-on security skills in a home lab: a segmented network, a SIEM with detection rules validated against attacks I generated, and a vulnerability management program with a working risk register. Every project produces both a technical artifact and the governance documentation that goes with it.</p>
+        <p>I am finishing a B.S. in Cybersecurity at American Military University and expect to graduate in April 2027.</p>
       </div>
       <div class="card">
-        <h3>What I am looking for</h3>
-        <p>A DoD SkillBridge placement in cybersecurity beginning in spring 2027, ideally in GRC, compliance, or security engineering.</p>
-        <p>Open to remote and virtual programs.</p>
+        <h3>What comes next</h3>
+        <p>My DoD SkillBridge runs from February through May 2027, and I separate from the Marine Corps in September 2027.</p>
+        <p>I am most interested in GRC engineering, security assurance, and the governance of AI systems. If you work in any of those areas, I would like to hear from you.</p>
       </div>
     </div>
   </section>
@@ -192,35 +194,35 @@
       <ol class="arc">
         <li>
           <div>
-            <h3>Network security baseline and asset inventory</h3>
-            <p>Proxmox host with an OPNsense firewall enforcing default-deny between management, lab, and monitoring networks, with rules tested from each segment. A Python tool wraps Nmap to build a structured asset inventory.</p>
-            <p class="gives"><b>Documentation:</b> asset register with risk tiers, data classification policy, network architecture diagram.</p>
+            <h3><a href="https://github.com/Alasall0/network-security-baseline">Network security baseline and asset inventory</a></h3>
+            <p>Proxmox host with an OPNsense firewall enforcing default-deny between management, lab, and monitoring networks, with traffic tested in both directions. A Python tool wraps Nmap to build a structured asset inventory.</p>
+            <p class="gives"><b>Documentation:</b> network architecture diagram, system security plan, risk register, and data classification policy in the <a href="https://github.com/Alasall0/grc-program">GRC program</a>.</p>
           </div>
           <div class="status done">Complete</div>
         </li>
         <li>
           <div>
-            <h3>SIEM deployment and detection engineering</h3>
-            <p>Splunk ingesting firewall and Windows security events. Detection rules tuned with written rationale, then validated with Atomic Red Team so each one is proven to fire.</p>
+            <h3><a href="https://github.com/Alasall0/splunk-siem-detections">SIEM deployment and detection engineering</a></h3>
+            <p>Splunk ingesting firewall and Windows security events. Five detection rules mapped to MITRE ATT&amp;CK, each validated by generating the attack in the lab and confirming the rule fired.</p>
             <p class="gives"><b>Documentation:</b> MITRE ATT&amp;CK coverage matrix including known gaps, control catalog, risk register entries.</p>
           </div>
           <div class="status done">Complete</div>
         </li>
         <li>
           <div>
-            <h3>Vulnerability management program</h3>
-            <p>Credentialed and unauthenticated Nessus scanning against segmented targets. The baseline scan returned nine critical findings, all confined to a deliberately vulnerable host on its own network, which confirmed the segmentation was working.</p>
-            <p class="gives"><b>Documentation:</b> risk register with CVSS scoring, remediation tracking, and documented rationale for accepted risks and exceptions.</p>
+            <h3><a href="https://github.com/Alasall0/vulnerability-management">Vulnerability management program</a></h3>
+            <p>Nessus scanning across five assets. On the Windows server, a scan without credentials found 1 critical or high finding, and the same scan with credentials found 70. I closed 68 of them in 18 days, verified the result by rescan, and documented exceptions for the other two.</p>
+            <p class="gives"><b>Documentation:</b> risk register with CVSS environmental scoring, remediation policy, plan of action and milestones, and asset criticality ratings.</p>
           </div>
           <div class="status done">Complete</div>
         </li>
         <li>
           <div>
-            <h3>NIST CSF 2.0 gap assessment</h3>
-            <p>A formal assessment of the lab against all six CSF functions, using evidence from the first three projects and scoring the gaps honestly, including the ones not yet closed.</p>
-            <p class="gives"><b>Documentation:</b> current and target profiles, gap findings, remediation roadmap.</p>
+            <h3><a href="https://github.com/Alasall0/nist-csf-gap-assessment">NIST CSF 2.0 gap assessment</a></h3>
+            <p>An assessment of the lab against all 106 CSF subcategories, using evidence from the first three projects. The current and target profiles are complete. The SOC 2 crosswalk, remediation roadmap, and report are next.</p>
+            <p class="gives"><b>Documentation:</b> scope and methodology, current and target profiles, evidence index.</p>
           </div>
-          <div class="status now">In progress<span class="when">Sep to Oct 2026</span></div>
+          <div class="status now">In progress<span class="when">January 2027</span></div>
         </li>
         <li class="planned">
           <div>
@@ -228,7 +230,7 @@
             <p>AWS IAM review against least privilege, storage misconfiguration detection and remediation, and CloudTrail logs routed into Splunk.</p>
             <p class="gives"><b>Documentation:</b> cloud risk register and benchmark comparison.</p>
           </div>
-          <div class="status next">Planned<span class="when">Nov 2026</span></div>
+          <div class="status next">Planned<span class="when">March 2027</span></div>
         </li>
         <li class="planned">
           <div>
@@ -236,12 +238,12 @@
             <p>A full attack chain run against a lab target, detected in Splunk, and carried through containment, eradication, and lessons learned.</p>
             <p class="gives"><b>Documentation:</b> incident response playbook and tabletop exercise guide.</p>
           </div>
-          <div class="status next">Planned<span class="when">Dec 2026 to Jan 2027</span></div>
+          <div class="status next">Planned<span class="when">June 2027</span></div>
         </li>
       </ol>
       <div class="scripts measure">
         <h3>Automation</h3>
-        <p>Python written to solve problems the projects created. A <a href="https://github.com/Alasall0/pfsense-log-parser">firewall log parser</a> that surfaces blocked traffic, top source addresses, and most-targeted ports, and an Nmap-based asset scanner that feeds the asset register, are both complete. A scan export parser and a cloud permissions auditor are next.</p>
+        <p>Python written to solve problems the projects created. A <a href="https://github.com/Alasall0/pfsense-log-parser">firewall log parser</a> summarizes blocked traffic, an <a href="https://github.com/Alasall0/nmap-asset-scanner">Nmap asset scanner</a> builds the asset register, and a <a href="https://github.com/Alasall0/vulnerability-management/tree/main/scripts">Nessus report parser</a> scores findings and generates the risk register. Each repository lists the known limitations of its script.</p>
       </div>
     </div>
   </section>
@@ -259,9 +261,9 @@
           </ul>
         </div>
         <div>
-          <h3>In progress</h3>
+          <h3>Designation</h3>
           <ul>
-            <li><b>CISSP</b><span>Exam planned for November 2026. Associate of ISC2 until the experience requirement is met.</span></li>
+            <li><b>Associate of ISC2</b><span>November 2026</span></li>
           </ul>
         </div>
         <div>
@@ -309,7 +311,7 @@
         </div>
         <div>
           <h3>Education</h3>
-          <p>B.S. in Cybersecurity, American Military University. 4.0 GPA, expected March 2027.</p>
+          <p>B.S. in Cybersecurity, American Military University. 4.0 GPA, expected April 2027.</p>
         </div>
       </div>
     </div>
@@ -328,7 +330,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Anthony LaSalle. Updated September 2026.</div>
+  <div class="wrap">Anthony LaSalle. Updated December 2026.</div>
 </footer>
 
 </body>
